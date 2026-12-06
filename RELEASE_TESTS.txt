@@ -1,0 +1,66 @@
+v1.6.3 local offline verification
+48 inherited + 8 new tests (56 total).
+Frozen seed SHA256 identical to v1.6.2: 9777c834f2301f60b2410286f6190862d42e6c716d5cf6381346118c248b548e
+Python compilation and shell syntax passed. Docker engine unavailable here; no EC2 network/build test. No live trading integration.
+
+test_affordability_details (test_audit163.Audit163Tests.test_affordability_details) ... ok
+test_catalog_refresh_for_missing_pair (test_audit163.Audit163Tests.test_catalog_refresh_for_missing_pair) ... ok
+test_filter_reports_and_readonly_audit (test_audit163.Audit163Tests.test_filter_reports_and_readonly_audit) ... ok
+test_final_atm_rejects_other_expiry (test_audit163.Audit163Tests.test_final_atm_rejects_other_expiry) ... ok
+test_frozen_signal_parity_and_accounting (test_audit163.Audit163Tests.test_frozen_signal_parity_and_accounting) ... ok
+test_required_mark_gap_fails_closed (test_audit163.Audit163Tests.test_required_mark_gap_fails_closed) ... ok
+test_required_mark_retry_recovers_real_data (test_audit163.Audit163Tests.test_required_mark_retry_recovers_real_data) ... ok
+test_unused_mark_gap_same_features (test_audit163.Audit163Tests.test_unused_mark_gap_same_features) ... ok
+test_atm_no_fallback (test_micro.MicroTests.test_atm_no_fallback) ... ok
+test_book_validation (test_micro.MicroTests.test_book_validation) ... ok
+test_closed_candles (test_micro.MicroTests.test_closed_candles) ... ok
+test_cycle_midnight (test_micro.MicroTests.test_cycle_midnight) ... ok
+test_depth (test_micro.MicroTests.test_depth) ... ok
+test_entry_and_fee_budget (test_micro.MicroTests.test_entry_and_fee_budget) ... ok
+test_features_integration (test_micro.MicroTests.test_features_integration) ... ok
+test_gap_and_expiry (test_micro.MicroTests.test_gap_and_expiry) ... ok
+test_no_bid_depth (test_micro.MicroTests.test_no_bid_depth) ... ok
+test_price_cap (test_micro.MicroTests.test_price_cap) ... ok
+test_public_only (test_micro.MicroTests.test_public_only) ... ok
+test_seed (test_micro.MicroTests.test_seed) ... ok
+test_signal_conflict (test_micro.MicroTests.test_signal_conflict) ... ok
+test_store (test_micro.MicroTests.test_store) ... ok
+test_target_from_bid (test_micro.MicroTests.test_target_from_bid) ... ok
+test_1800_no_false_pause (test_session_safety.SessionSafetyTests.test_1800_no_false_pause) ... ok
+test_close_survives_recovery (test_session_safety.SessionSafetyTests.test_close_survives_recovery) ... ok
+test_diagnostics_and_recovery_event (test_session_safety.SessionSafetyTests.test_diagnostics_and_recovery_event) ... ok
+test_independent_gates (test_session_safety.SessionSafetyTests.test_independent_gates) ... ok
+test_manual_pause_survives_both_recoveries (test_session_safety.SessionSafetyTests.test_manual_pause_survives_both_recoveries) ... ok
+test_observer_opening_recovery_and_paper_entry (test_session_safety.SessionSafetyTests.test_observer_opening_recovery_and_paper_entry) ... ok
+test_off_session_not_stale (test_session_safety.SessionSafetyTests.test_off_session_not_stale) ... ok
+test_recovery_requires_current_exact_fresh_decision (test_session_safety.SessionSafetyTests.test_recovery_requires_current_exact_fresh_decision) ... ok
+test_resume_does_not_clear_safety_or_hard_fault (test_session_safety.SessionSafetyTests.test_resume_does_not_clear_safety_or_hard_fault) ... ok
+test_session_boundary_matches_frozen_window (test_session_safety.SessionSafetyTests.test_session_boundary_matches_frozen_window) ... ok
+test_startup_grace (test_session_safety.SessionSafetyTests.test_startup_grace) ... ok
+test_watchdog_session_grace_and_real_stale (test_session_safety.SessionSafetyTests.test_watchdog_session_grace_and_real_stale) ... ok
+test_disconnect_invalidates (test_stream.StreamTests.test_disconnect_invalidates) ... ok
+test_exact_atm (test_stream.StreamTests.test_exact_atm) ... ok
+test_invalid (test_stream.StreamTests.test_invalid) ... ok
+test_low_disk_observer_remains_paused (test_stream.StreamTests.test_low_disk_observer_remains_paused) ... ok
+test_old_snapshot_and_invalid (test_stream.StreamTests.test_old_snapshot_and_invalid) ... ok
+test_reconciliation (test_stream.StreamTests.test_reconciliation) ... ok
+test_restart_pauses_and_preserves (test_stream.StreamTests.test_restart_pauses_and_preserves) ... ok
+test_snapshot (test_stream.StreamTests.test_snapshot) ... ok
+test_subscriptions (test_stream.StreamTests.test_subscriptions) ... ok
+test_telegram_stream_gate (test_stream.StreamTests.test_telegram_stream_gate) ... ok
+test_alert_and_cursor (test_telegram.TelegramTests.test_alert_and_cursor) ... ok
+test_authorization (test_telegram.TelegramTests.test_authorization) ... ok
+test_control (test_telegram.TelegramTests.test_control) ... ok
+test_error_redaction (test_telegram.TelegramTests.test_error_redaction) ... ok
+test_health (test_telegram.TelegramTests.test_health) ... ok
+test_low_disk_blocks_resume (test_telegram.TelegramTests.test_low_disk_blocks_resume) ... ok
+test_manual_close_at_fresh_bid (test_telegram.TelegramTests.test_manual_close_at_fresh_bid) ... ok
+test_no_private_or_group (test_telegram.TelegramTests.test_no_private_or_group) ... ok
+test_readonly_snapshot (test_telegram.TelegramTests.test_readonly_snapshot) ... ok
+test_resume_stale (test_telegram.TelegramTests.test_resume_stale) ... ok
+test_webhook_refusal (test_telegram.TelegramTests.test_webhook_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.426s
+
+OK

@@ -1,0 +1,11 @@
+research_data
+__pycache__
+**/__pycache__
+.git
+
+paper_data
+reports
+secrets
+control_data
+telegram_state
+*.zip

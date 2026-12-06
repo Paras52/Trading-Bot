@@ -1,0 +1,52 @@
+name: delta-microstructure-v16-ec2
+x-common: &common
+  image: delta-microstructure-v163-ec2:local
+  build: .
+  user: '10001:10001'
+  read_only: true
+  init: true
+  security_opt: ['no-new-privileges:true']
+  cap_drop: ['ALL']
+  pids_limit: 64
+  tmpfs: ['/tmp:size=128m,mode=1777']
+  environment:
+    PAPER_CONTROL_DIR: /control
+    TZ: Asia/Kolkata
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: '10m', max-file: '3'}
+services:
+  observer:
+    <<: *common
+    command: [run]
+    cpus: '1.0'
+    mem_limit: 1536m
+    stop_grace_period: 30s
+    volumes: ['./paper_data:/data:rw', './control_data:/control:rw']
+    healthcheck:
+      test: [CMD, python, -m, telegram_service, observer-health]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 3m
+  telegram:
+    <<: *common
+    entrypoint: [python, -m, telegram_service]
+    command: [run]
+    cpus: '0.20'
+    mem_limit: 128m
+    stop_grace_period: 20s
+    volumes: ['./paper_data:/data:ro', './control_data:/control:rw', './telegram_state:/telegram_state:rw']
+    secrets: [telegram_bot_token, telegram_chat_id]
+    healthcheck:
+      test: [CMD, python, -m, telegram_service, health]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 3m
+secrets:
+  telegram_bot_token:
+    file: ./secrets/telegram_bot_token
+  telegram_chat_id:
+    file: ./secrets/telegram_chat_id
